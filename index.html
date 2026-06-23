@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnamen MLBB - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- ============================================================
+    HALAMAN LOGIN
+    ============================================================ -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">realme<span class="logo-accent">⚡</span></div>
+                <h2>Admin Panel</h2>
+                <p>Masuk untuk mengelola turnamen MLBB</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="loginUsername" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+                </div>
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe"> Ingat saya
+                    </label>
+                    <a href="#" class="forgot-password">Lupa password?</a>
+                </div>
+                <button type="submit" class="btn-login"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+                <div id="loginError" class="login-error"></div>
+            </form>
+            
+            <div class="login-footer">
+                <small>© 2026 realme ⚡ | All Rights Reserved</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HALAMAN UTAMA (PROTEKSI)
+    ============================================================ -->
+    <div id="mainApp" class="main-app" style="display:none;">
+        
+        <!-- ===== NAVBAR ADMIN ===== -->
+        <div class="admin-navbar">
+            <div class="admin-nav-left">
+                <span class="admin-logo">realme<span class="logo-accent">⚡</span></span>
+                <span class="admin-title">Admin Panel</span>
+            </div>
+            <div class="admin-nav-right">
+                <span class="admin-user" id="adminUserDisplay"><i class="fas fa-user-circle"></i> Admin</span>
+                <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+        </div>
+
+        <!-- ===== SCROLL PROGRESS BAR ===== -->
+        <div id="scrollProgress"></div>
+
+        <!-- ===== TOAST CONTAINER ===== -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- ===== CONFETTI CONTAINER ===== -->
+        <div class="confetti-container" id="confettiContainer"></div>
+
+        <!-- ============================================================
+        MAIN CONTENT
+        ============================================================ -->
+        <div class="container">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="logo">realme<span class="logo-accent">⚡</span></div>
+                <div class="logo-subtitle">DI TENDANG KUDA HITAM!</div>
+                <h1>Daftar <span class="highlight">Turnamen</span></h1>
+                <div class="subtitle">Mobile Legends: Bang Bang</div>
+                <div class="badge"><i class="fas fa-fire"></i> 8.54 M Prize Pool</div>
+            </div>
+
+            <!-- ALERT -->
+            <div id="alertBox" class="alert"></div>
+
+            <!-- NAVIGASI TAB -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab-pendaftaran"><i class="fas fa-edit"></i> Pendaftaran</button>
+                <button class="tab-btn" data-tab="tab-pendaftaran-data"><i class="fas fa-list"></i> Data Pendaftaran</button>
+                <button class="tab-btn" data-tab="tab-tim"><i class="fas fa-users"></i> Tim</button>
+                <button class="tab-btn" data-tab="tab-turnamen"><i class="fas fa-trophy"></i> Turnamen</button>
+                <button class="tab-btn" data-tab="tab-pertandingan"><i class="fas fa-fist-raised"></i> Pertandingan</button>
+            </div>
+
+            <!-- ============ TAB 1: PENDAFTARAN ============ -->
+            <div id="tab-pendaftaran" class="tab-content active">
+                <form id="registrationForm">
+                    <!-- Data Tim -->
+                    <div class="form-group">
+                        <label>Nama Tim <span class="required">*</span></label>
+                        <input type="text" id="teamName" placeholder="Contoh: RRQ Hoshi" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Ketua Tim <span class="required">*</span></label>
+                        <input type="text" id="leaderName" placeholder="Nama lengkap ketua" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>No. WhatsApp <span class="required">*</span></label>
+                            <input type="tel" id="waNumber" placeholder="08123456789" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Role Utama Ketua</label>
+                            <select id="mainRole">
+                                <option value="Gold Lane">Gold Lane</option>
+                                <option value="Mid Lane">Mid Lane</option>
+                                <option value="EXP Lane">EXP Lane</option>
+                                <option value="Roam">Roam</option>
+                                <option value="Jungle">Jungle</option>
+                                <option value="Flex">Flex</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Rank Tertinggi <span class="required">*</span></label>
+                            <select id="rank" required>
+                                <option value="">Pilih Rank</option>
+                                <option value="Warrior">Warrior</option>
+                                <option value="Elite">Elite</option>
+                                <option value="Master">Master</option>
+                                <option value="Grandmaster">Grandmaster</option>
+                                <option value="Epic">Epic</option>
+                                <option value="Legend">Legend</option>
+                                <option value="Mythic">Mythic</option>
+                                <option value="Mythic Glory">Mythic Glory</option>
+                                <option value="Mythic Immortal">Mythic Immortal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Hero Andalan</label>
+                            <input type="text" id="heroMain" placeholder="Contoh: Fanny, Gusion">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email (Opsional)</label>
+                        <input type="email" id="email" placeholder="contoh@email.com">
+                    </div>
+
+                    <!-- ===== ANGGOTA TIM ===== -->
+                    <div class="form-group">
+                        <label>Anggota Tim <span class="required">*</span></label>
+                        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                            Maksimal 5 anggota (termasuk ketua). Isi data anggota lainnya.
+                        </div>
+                        
+                        <!-- Container Anggota -->
+                        <div id="memberContainer">
+                            <!-- Anggota 1 (Otomatis) -->
+                            <div class="member-card" id="member-1">
+                                <div class="member-header">
+                                    <span class="member-number"><i class="fas fa-user"></i> Anggota 1</span>
+                                    <span class="member-badge ketua">Ketua</span>
+                                </div>
+                                <div class="member-fields">
+                                    <div class="member-field">
+                                        <label>Nickname <span class="required">*</span></label>
+                                        <input type="text" class="member-nickname" placeholder="Nickname MLBB" required>
+                                    </div>
+                                    <div class="member-field">
+                                        <label>ID Game <span class="required">*</span></label>
+                                        <input type="text" class="member-idgame" placeholder="ID Game MLBB" required>
+                                    </div>
+                                    <div class="member-field">
+                                        <label>Role <span class="required">*</span></label>
+                                        <select class="member-role" required>
+                                            <option value="Gold Lane">Gold Lane</option>
+                                            <option value="Mid Lane">Mid Lane</option>
+                                            <option value="EXP Lane">EXP Lane</option>
+                                            <option value="Roam">Roam</option>
+                                            <option value="Jungle">Jungle</option>
+                                            <option value="Flex">Flex</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Tambah Anggota -->
+                        <button type="button" class="btn-add-member" onclick="addMember()">
+                            <i class="fas fa-plus"></i> Tambah Anggota
+                        </button>
+                        <div id="memberCountInfo">
+                            Total anggota: <span id="memberCountDisplay">1</span>/6
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <i class="fas fa-clipboard-list"></i> Daftar Sekarang
+                        </button>
+                        <button type="button" class="btn-test-wa" onclick="testWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Test WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ============ TAB 2: DATA PENDAFTARAN ============ -->
+            <div id="tab-pendaftaran-data" class="tab-content">
+                <div class="table-controls">
+                    <div class="btn-group">
+                        <button class="btn-refresh" onclick="loadPendaftaran()"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="btn-sync" onclick="syncDataFromGoogleSheets()"><i class="fas fa-cloud-download-alt"></i> Sync Google Sheets</button>
+                    </div>
+                    <input type="text" id="searchPendaftaran" placeholder="Cari pendaftaran..." onkeyup="searchPendaftaran()">
+                </div>
+                <div class="table-wrapper">
+                    <table id="pendaftaranTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Tim</th>
+                                <th>Ketua</th>
+                                <th>WA</th>
+                                <th>Rank</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendaftaranBody">
+                            <tr><td colspan="8" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============ TAB 3: TIM ============ -->
+            <div id="tab-tim" class="tab-content">
+                <div class="table-controls">
+                    <div class="btn-group">
+                        <button class="btn-refresh" onclick="loadTim()"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="btn-sync" onclick="syncDataFromGoogleSheets()"><i class="fas fa-cloud-download-alt"></i> Sync Google Sheets</button>
+                    </div>
+                    <input type="text" id="searchTim" placeholder="Cari tim..." onkeyup="searchTim()">
+                </div>
+                <div class="table-wrapper">
+                    <table id="timTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Tim</th>
+                                <th>Ketua</th>
+                                <th>WA</th>
+                                <th>Jumlah Anggota</th>
+                                <th>Status</th>
+                                <th>Tanggal Daftar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timBody">
+                            <tr><td colspan="8" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============ TAB 4: TURNAMEN ============ -->
+            <div id="tab-turnamen" class="tab-content">
+                <div class="table-controls">
+                    <div class="btn-group">
+                        <button class="btn-add" onclick="showAddTurnamen()"><i class="fas fa-plus"></i> Tambah Turnamen</button>
+                        <button class="btn-refresh" onclick="loadTurnamen()"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="btn-sync" onclick="syncDataFromGoogleSheets()"><i class="fas fa-cloud-download-alt"></i> Sync Google Sheets</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="turnamenTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Turnamen</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Tanggal Selesai</th>
+                                <th>Prize Pool</th>
+                                <th>Format</th>
+                                <th>Jumlah Tim</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="turnamenBody">
+                            <tr><td colspan="9" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============ TAB 5: PERTANDINGAN ============ -->
+            <div id="tab-pertandingan" class="tab-content">
+                <div class="table-controls">
+                    <div class="btn-group">
+                        <button class="btn-add" onclick="showAddPertandingan()"><i class="fas fa-plus"></i> Tambah Pertandingan</button>
+                        <button class="btn-refresh" onclick="loadPertandingan()"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="btn-sync" onclick="syncDataFromGoogleSheets()"><i class="fas fa-cloud-download-alt"></i> Sync Google Sheets</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="pertandinganTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Turnamen</th>
+                                <th>Tim A</th>
+                                <th>Tim B</th>
+                                <th>Skor</th>
+                                <th>Pemenang</th>
+                                <th>Tanggal</th>
+                                <th>Ronde</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pertandinganBody">
+                            <tr><td colspan="10" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- WA Redirect Note -->
+            <div class="wa-note">
+                <span class="wa-icon"><i class="fab fa-whatsapp"></i></span>
+                <div>
+                    <strong>Redirect WhatsApp</strong><br>
+                    Setelah mendaftar, kamu akan diarahkan ke WhatsApp untuk konfirmasi pendaftaran via <strong>Google Sheets</strong>.
+                    <span class="wa-number"><i class="fas fa-phone"></i> +62 852-1368-2592</span>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                Data tersimpan di <strong>6 Sheet</strong> • Tb_pendaftaran_wa • Tb_tim • Tb_pemain • Tb_turnamen • Tb_pertandingan • Tb_log_wa
+                <br>
+                Made with <i class="fas fa-heart" style="color:#e94560;"></i> by realme ⚡
+            </div>
+        </div>
+
+        <!-- ============ MODAL ============ -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SCRIPT
+    ============================================================ -->
+    <script src="script.js"></script>
+</body>
+</html>
